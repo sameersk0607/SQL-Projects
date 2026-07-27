@@ -128,3 +128,28 @@ JOIN OrderDetails od
 ON p.product_id = od.product_id
 GROUP BY p.product_name
 ORDER BY QuantitySold DESC;
+
+
+#11 Window Functions
+    ->Rank customers
+
+SELECT
+    c.customer_name,
+    SUM(o.total_amount) AS TotalSpent,
+    RANK() OVER(
+        ORDER BY SUM(o.total_amount) DESC
+    ) AS CustomerRank
+FROM Customers c
+JOIN Orders o
+ON c.customer_id=o.customer_id
+GROUP BY c.customer_name;
+
+->Row Number
+
+SELECT
+    product_name,
+    price,
+    ROW_NUMBER() OVER(
+        ORDER BY price DESC
+    ) AS RowNum
+FROM Products;
